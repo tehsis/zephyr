@@ -12,13 +12,14 @@ struct ZPosition {
 class ZTriangle
 {
 public:
-	ZTriangle();
+	ZTriangle(float x = 0.0f, float y = 0.0f);
 	~ZTriangle();
 	void Draw();
-	ZPosition Position;
+	void SetPosition(int x, int y);
 private:
-	unsigned int VAO, VBO;
 	glm::mat4 transform = glm::mat4(1.0f);
+	unsigned int VAO, VBO;
+	ZPosition position;
 	ZShader shader = ZShader("vertex.shader", "fragment.shader");
 };
 

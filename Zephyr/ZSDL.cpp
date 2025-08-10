@@ -59,7 +59,11 @@ bool ZSDL::createGLContext() {
 
 bool ZSDL::EventLoop() {
 	
-	ZTriangle triangle;
+	ZTriangle triangle1(0.0f, 0.0f);
+	ZTriangle triangle2(0.5, -0.5);
+	ZTriangle triangle3(1, -1);
+
+
 
 	while (!quit) {
 		SDL_Event event;
@@ -68,16 +72,18 @@ bool ZSDL::EventLoop() {
 				quit = true;
 				return true;
 			}
-
-			glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-			glClear(GL_COLOR_BUFFER_BIT);
-
-			triangle.Position.x += 0.001;
-
-			triangle.Draw();
-
-			SDL_GL_SwapWindow(window);
 		}
+
+		fixViewport();
+
+		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+		glClear(GL_COLOR_BUFFER_BIT);
+
+		triangle1.Draw();
+		triangle2.Draw();
+		triangle3.Draw();
+
+		SDL_GL_SwapWindow(window);
 
 	}
 
@@ -93,4 +99,10 @@ void ZSDL::Cleanup() {
 	SDL_GL_DestroyContext(glContext);
 	SDL_DestroyWindow(window);
 	SDL_Quit();
+}
+
+void ZSDL::fixViewport() {
+	int w, h;
+	SDL_GetWindowSize(window, &w, &h);
+	glViewport(0, 0, w, h);
 }

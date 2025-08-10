@@ -1,0 +1,6 @@
+﻿  ZTriangle.cpp
+C:\Users\tehsi\source\repos\Zephyr\Zephyr\ZTriangle.cpp(66,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\tehsi\source\repos\Zephyr\Zephyr\ZTriangle.cpp(67,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+  Zephyr.vcxproj -> C:\Users\tehsi\source\repos\Zephyr\x64\Debug\Zephyr.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.

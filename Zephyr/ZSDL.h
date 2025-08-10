@@ -17,6 +17,7 @@ public:
 private:
 	bool createWindow();
 	bool createGLContext();
+	void fixViewport();
 
 	SDL_Window* window = nullptr;
 	SDL_GLContext glContext = nullptr;
