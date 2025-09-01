@@ -59,10 +59,11 @@ bool ZSDL::createGLContext() {
 
 bool ZSDL::EventLoop() {
 	
-	ZTriangle triangle1(0.0f, 0.0f);
+	ZTriangle triangle1(0.0f, 0.0f, 0.5f, 0.5f);
 	ZTriangle triangle2(0.5, -0.5);
 	ZTriangle triangle3(1, -1);
 
+	triangle2.SetScale(0.5f, 0.5f);
 
 
 	while (!quit) {

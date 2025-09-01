@@ -13,9 +13,10 @@
 
 #include <iostream>
 
-ZTriangle::ZTriangle(float x, float y) {
+ZTriangle::ZTriangle(float x, float y, float scalex, float scaley) {
 
-		SetPosition(x, y);
+       SetPosition(x, y);
+       SetScale(scalex, scaley);
 
 
 	float vertices[] = {
@@ -53,6 +54,7 @@ void ZTriangle::Draw()
 	shader.Use();
 
 	auto t = glm::translate(transform, glm::vec3(position.x, position.y, 0.0f));
+	t = glm::scale(t, glm::vec3(scale.x, scale.y, 1.0f));
 	unsigned int transformLoc = glGetUniformLocation(shader.ID, "transform");
 	glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(t));
 
@@ -64,4 +66,10 @@ void ZTriangle::SetPosition(float x, float y)
 {
 	position.x = x;
 	position.y = y;
+}
+
+void ZTriangle::SetScale(float x, float y)
+{
+	scale.x = x;
+        scale.y = y;
 }
